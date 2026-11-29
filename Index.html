@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PingCraft Hosting</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090d18;color:white;
+  font-family:Arial,sans-serif
+}
+header{
+  padding:22px;background:#111a2b;
+  border-bottom:1px solid #273653;
+  display:flex;justify-content:space-between;
+  align-items:center
+}
+.logo{font-size:25px;font-weight:bold;color:#55e5ff}
+main{padding:22px;max-width:950px;margin:auto}
+h2{color:#55e5ff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{
+  background:#151f32;padding:19px;
+  border:1px solid #293b59;border-radius:13px
+}
+button{
+  background:#12bde0;color:#06101b;
+  padding:12px 18px;border:0;
+  border-radius:8px;font-weight:bold;
+  cursor:pointer
+}
+input,select{
+  width:100%;padding:12px;margin:9px 0;
+  background:#0c1424;color:white;
+  border:1px solid #38506e;border-radius:7px
+}
+small{color:#a8b9d0}
+.status{color:#ffca68;font-weight:bold}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ PingCraft</div>
+  <small>HOSTING PANEL</small>
+</header>
+<main>
+  <h2>Welcome to PingCraft!</h2>
+  <p>Manage your Minecraft servers in one place.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>🖥️ Total Servers</h3>
+      <h2 id="count">0</h2>
+    </div>
+    <div class="card">
+      <h3>🌐 Platform</h3>
+      <p>Java + Bedrock</p>
+    </div>
+  </div>
+
+  <h2>Create Your Server</h2>
+  <div class="card">
+    <label>Server Name</label>
+    <input id="serverName" placeholder="My Survival SMP">
+    <label>Edition</label>
+    <select id="edition">
+      <option>Java</option>
+      <option>Bedrock</option>
+      <option>Java + Bedrock</option>
+    </select>
+    <label>Server Software</label>
+    <select id="software">
+      <option>Paper</option>
+      <option>Vanilla</option>
+      <option>Purpur</option>
+      <option>PocketMine-MP</option>
+      <option>Bedrock Dedicated Server</option>
+    </select>
+    <button onclick="createServer()">Create Server Profile</button>
+    <p><small>Demo: creates a dashboard profile, not a live game server.</small></p>
+  </div>
+
+  <h2>My Servers</h2>
+  <div id="servers">
+    <div class="card"><small>No server profiles yet.</small></div>
+  </div>
+  <h2>Coming Soon</h2>
+  <div class="grid">
+    <div class="card">📟 Live Console</div>
+    <div class="card">📁 File Manager</div>
+    <div class="card">🧩 Plugin Manager</div>
+    <div class="card">👥 Player Manager</div>
+  </div>
+  <p class="status">⚠ Hosting backend not connected</p>
+  <small>PingCraft • Minecraft Hosting Platform</small>
+</main>
+<script>
+let servers=[];
+function createServer(){
+ const name=document.getElementById('serverName').value.trim();
+ const edition=document.getElementById('edition').value;
+ const software=document.getElementById('software').value;
+ if(!name){alert('Enter a server name!');return;}
+ servers.push({name,edition,software});
+ document.getElementById('count').textContent=servers.length;
+ document.getElementById('servers').innerHTML=servers.map(s=>
+ `<div class="card"><h3>${escapeHTML(s.name)}</h3>
+ <p>${escapeHTML(s.edition)} • ${escapeHTML(s.software)}</p>
+ <span class="status">Profile created – not running</span></div>`
+ ).join('');
+ document.getElementById('serverName').value='';
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+</script>
+</body>
+  </html>
+  
